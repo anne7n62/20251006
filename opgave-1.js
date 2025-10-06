@@ -13,9 +13,17 @@ let array = ["lars", "mette", "henrik"];
 
 const jsontal = JSON.stringify(tal, null, 2);
 
-console.log("json", json);
+console.log("json", jsontal);
 
-const jsontal = JSON.stringify(tekst, null, 2);
-const jsontal = JSON.stringify(bolean, null, 2);
-const jsontal = JSON.stringify(objekt, null, 2);
-const jsontal = JSON.stringify(array, null, 2);
+const jsontekst = JSON.stringify(tekst, null, 2);
+const jsonboolean = JSON.stringify(boolean, null, 2);
+const jsonobjekt = JSON.stringify(objekt, null, 2);
+const jsonarray = JSON.stringify(array, null, 2);
+console.log("json", jsontekst);
+console.log("json", jsonboolean);
+console.log("json", jsonobjekt);
+console.log("json", jsonarray);
+
+// Ekstra: med pæn formattering (indent = 2)
+console.log("Objekt (formatteret):");
+console.log(JSON.stringify(objekt, null, 2));
