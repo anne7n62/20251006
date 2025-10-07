@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Lav en side der kan uploade indholdet af et form-element til
+    https://reqres.in/ vha. en submit-knap. -->
+
+    <form id="form">
+      <input id="navn" name="navn" type="text" />
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      const form = document.getElementById("form");
+
+      form.addEventListener("submit", function (e) {
+        event.preventDefault();
+        const navn = document.getElementById("navn").value;
+        const data = { name: navn };
+        const xhr = new XMLHttpRequest();
+        xhr.addEventListener("load", færdig);
+        xhr.open("POST", "https://reqres.in/api/users");
+        xhr.setRequestHeader("Content-Type", "application/json)");
+        xhr.setRequestHeader("x-api-key", "reqres-free-v1");
+
+        xhr.send(JSON.stringify(data));
+
+        function færdig(e) {
+          console.log(xhr.responseText);
+          console.log(e);
+        }
+      });
+    </script>
+  </body>
+</html>
